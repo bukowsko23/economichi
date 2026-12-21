@@ -57,7 +57,22 @@
 </ul></section>
 
 <section class="ala"><h2>Próximamente</h2><ul class="lista-secciones"><li>Fundamentos (A, B, N, P) <span class="proximamente">próximamente</span></li><li>Dinero y finanzas (E, G, F) <span class="proximamente">próximamente</span></li><li>Estado y políticas públicas (H, I, J, K) <span class="proximamente">próximamente</span></li><li>Desarrollo, Bolivia y ambiente (O, Q, R) <span class="proximamente">próximamente</span></li><li>Diccionario A–Z · Biografías · Mapa de la carrera <span class="proximamente">próximamente</span></li></ul></section>
+<p id="sin-resultados" hidden>Tilcayito no encontró ese tema todavía. Prueba con otra palabra.</p>
 </main>
+<script>
+{
+const q=new URLSearchParams(location.search).get('q');
+if(q){
+  const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const b=n(q);let hay=0;
+  document.querySelectorAll('.ala li').forEach(li=>{const ok=n(li.textContent).includes(b);li.hidden=!ok;if(ok)hay++;});
+  const p=document.createElement('p');p.className='filtro';p.textContent='Resultados para «'+q+'»: '+hay+' ';
+  const a=document.createElement('a');a.href='index.html';a.textContent='ver todo';p.appendChild(a);
+  document.querySelector('.cabecera').after(p);
+  if(!hay)document.getElementById('sin-resultados').hidden=false;
+}
+}
+</script>
 <footer>Economichi · comunidad de economía de Bolivia · hecho con cariño y con Tilcayito</footer>
 </body>
 </html>

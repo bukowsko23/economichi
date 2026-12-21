@@ -3,6 +3,7 @@
   --fondo: #dcdeda;
   --papel: #fafaf7;
   --barra: #c0c0bc;
+  --barra-tinta: #111111;
   --tinta: #111111;
   --tenue: #4d4d4d;
   --borde: #111111;
@@ -17,6 +18,7 @@
   --fondo: #2a2b29;
   --papel: #3a3b38;
   --barra: #4a4b47;
+  --barra-tinta: #f0f0ea;
   --tinta: #e8e8e2;
   --tenue: #b8b8b0;
   --borde: #e8e8e2;
@@ -31,6 +33,7 @@
   --fondo: #0000aa;
   --papel: #0a0a8a;
   --barra: #aaaaaa;
+  --barra-tinta: #000000;
   --tinta: #ffffff;
   --tenue: #d6d6ff;
   --borde: #ffffff;
@@ -72,7 +75,7 @@ img.pixel { image-rendering: pixelated; }
 .barra-titulo img { width: 20px; height: 20px; }
 .menu {
   display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .3rem 1rem;
-  background: var(--barra); color: #111; border-bottom: 2px solid var(--borde); font-size: .8rem;
+  background: var(--barra); color: var(--barra-tinta); border-bottom: 2px solid var(--borde); font-size: .8rem;
 }
 .menu a { text-decoration: none; }
 .menu a:hover, .menu a:focus-visible { text-decoration: underline; }
@@ -200,15 +203,22 @@ footer { text-align: center; font-size: .75rem; color: var(--tenue); padding: 2r
 .tilcayito.salta { animation: salto .45s steps(4); }
 .huellas { display: flex; gap: 18px; justify-content: center; }
 .huellas span {
-  width: 14px; height: 12px; background: var(--tinta); opacity: 0;
-  clip-path: polygon(20% 40%, 80% 40%, 90% 100%, 10% 100%); position: relative;
+  width: 18px; height: 18px; opacity: 0;
+  background:
+    radial-gradient(circle at 50% 72%, var(--tinta) 0 5px, transparent 5.5px),
+    radial-gradient(circle at 20% 38%, var(--tinta) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 50% 22%, var(--tinta) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 80% 38%, var(--tinta) 0 2.5px, transparent 3px);
   animation: huella 3s steps(1) infinite;
 }
 .huellas span:nth-child(even) { transform: translateY(6px); }
 .huellas span:nth-child(2) { animation-delay: .4s; } .huellas span:nth-child(3) { animation-delay: .8s; }
 .huellas span:nth-child(4) { animation-delay: 1.2s; } .huellas span:nth-child(5) { animation-delay: 1.6s; }
 .huellas span:nth-child(6) { animation-delay: 2s; }
-.centro .franja { margin-top: 1.5rem; text-align: left; }
+.encarta > .franja { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .5rem; }
+@media (max-width: 720px) { .encarta > .franja { grid-template-columns: minmax(0, 1fr); } }
+.boton-enc .proximamente { align-self: flex-start; }
+.derecha .boton-enc .proximamente { align-self: flex-end; }
 
 @keyframes menear { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
 @keyframes brincar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -223,8 +233,10 @@ footer { text-align: center; font-size: .75rem; color: var(--tenue); padding: 2r
 }
 @media (max-width: 560px) {
   .encarta { grid-template-columns: minmax(0, 1fr); }
+  .encarta > .franja { order: 5; }
   .derecha .boton-enc { flex-direction: row; text-align: left; }
   .derecha .boton-enc .texto { align-items: flex-start; }
+  .derecha .boton-enc .proximamente { align-self: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .boton-enc img, .boton-enc:hover img, .tilcayito, .tilcayito.salta, .huellas span, .centro h1 { animation: none; }

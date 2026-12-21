@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos · Economichi</title>
+<meta name="claude:search" content="Website de Economichi, una enciclopedia y laboratorio de economía con estética de computadora retro en blanco, negro y gris con acento amarillo. La portada estilo enciclopedia en CD-ROM muestra a Tilcayito pixelado y seis tarjetas con patitas para entrar a cada sección.">
+<meta name="description" content="Economichi: enciclopedia y laboratorio de economía hecha en Bolivia, con Tilcayito.">
+<link rel="icon" href="../img/tilcayito.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+<script src="../temas.js"></script>
+<script src="../sonido.js" defer></script>
+</head>
+<body>
+<header>
+<div class="barra-titulo"><img class="pixel" src="../img/tilcayito.svg" alt=""><span>Economichi · Enciclopedia de economía de Bolivia</span></div>
+<nav class="menu" aria-label="Secciones">
+<a href="../index.html">Inicio</a>
+<a href="../enciclopedia/index.html">Enciclopedia</a>
+<a href="../laboratorio/index.html">Laboratorio</a>
+<a href="../observatorio/index.html">Observatorio</a>
+<a href="../archivero/index.html">Archivero</a>
+<a href="../juegos/index.html">Juegos</a>
+<a href="../comunidad/index.html">Comunidad</a>
+<div class="temas" role="group" aria-label="Tema de color">
+<button type="button" data-poner-tema="claro" aria-pressed="true">claro</button>
+<button type="button" data-poner-tema="consola" aria-pressed="false">consola</button>
+<button type="button" data-poner-tema="azul" aria-pressed="false">azul</button>
+</div>
+</nav>
+</header>
+<main class="pagina">
+<div class="cabecera"><img class="pixel" src="../img/patita-juegos.svg" alt=""><div><h1>Juegos</h1><p>Aprende jugando con Tilcayito.</p></div></div>
+<section class="ala"><h2>Quiz relámpago</h2>
+<div class="ficha quiz"><p id="progreso"></p><h3 id="pregunta"></h3><div id="opciones" class="opciones"></div><p id="explica" aria-live="polite"></p>
+<button type="button" id="siguiente" hidden>siguiente ▶</button></div></section>
+<ul class="lista-secciones">
+<li><h3>Tilcayito Ministro</h3><p>Sé ministro de economía por un año y cuida la inflación, el empleo y el crecimiento. <span class="proximamente">próximamente</span></p></li>
+<li>Otros juegos <span class="proximamente">próximamente</span></li>
+</ul>
+</main>
+<script>
+{
+const P=[["Si la cosecha de quinua es mala, ¿qué pasa con su precio?", ["Sube", "Baja", "No cambia"], 0, "La oferta se contrae y, con la misma demanda, el precio sube."], ["¿Qué mide el PIB?", ["El dinero que tiene el Estado", "El valor de los bienes y servicios finales producidos en un período", "Las exportaciones de un país"], 1, "El PIB suma el valor de lo final que se produce en un período."], ["En el dilema del prisionero, ¿qué hacen dos jugadores racionales que no pueden comunicarse?", ["Cooperan", "Confiesan los dos", "Se quedan callados"], 1, "Confesar es la estrategia dominante, aunque ambos estarían mejor callando."], ["Si la demanda es muy elástica y el precio sube un poco...", ["La cantidad cae mucho", "La cantidad casi no cambia", "La cantidad sube"], 0, "Elástica significa que la cantidad reacciona fuerte al precio."], ["¿Qué letra JEL corresponde a métodos cuantitativos?", ["A", "C", "E"], 1, "C agrupa la matemática, la estadística y la econometría."]];
+let i=0,pts=0;const $=id=>document.getElementById(id);
+function ver(){
+  if(i>=P.length){$('progreso').textContent='';$('pregunta').textContent=`¡Terminaste! ${pts} de ${P.length}.`;$('opciones').innerHTML='';
+    $('explica').textContent=pts===P.length?'Tilcayito está orgulloso: puntaje perfecto.':'Tilcayito dice: repasa la Enciclopedia y vuelve a intentarlo.';
+    $('siguiente').textContent='otra vez ▶';$('siguiente').hidden=false;return;}
+  const [q,ops]=P[i];$('progreso').textContent=`Pregunta ${i+1} de ${P.length}`;$('pregunta').textContent=q;$('explica').textContent='';$('siguiente').hidden=true;
+  $('opciones').innerHTML='';ops.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',()=>elegir(k,b));$('opciones').appendChild(b);});
+}
+function elegir(k,b){
+  const [, ,ok,ex]=P[i];[...$('opciones').children].forEach((x,j)=>{x.disabled=true;if(j===ok)x.classList.add('bien');});
+  if(k===ok)pts++;else b.classList.add('mal');window.economichiSonido?.(k===ok?'bien':'mal');
+  $('explica').textContent=(k===ok?'¡Bien! ':'Casi. ')+ex;$('siguiente').textContent='siguiente ▶';$('siguiente').hidden=false;
+}
+$('siguiente').addEventListener('click',()=>{if(i>=P.length){i=0;pts=0;}else i++;ver();});
+ver();
+}
+</script>
+<footer>Economichi · comunidad de economía de Bolivia · hecho con cariño y con Tilcayito</footer>
+</body>
+</html>

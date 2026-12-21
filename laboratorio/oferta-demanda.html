@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta y demanda · Laboratorio · Economichi</title>
+<meta name="claude:search" content="Website de Economichi, una enciclopedia y laboratorio de economía con estética de computadora retro en blanco, negro y gris con acento amarillo. La portada estilo enciclopedia en CD-ROM muestra a Tilcayito pixelado y seis tarjetas con patitas para entrar a cada sección.">
+<meta name="description" content="Economichi: enciclopedia y laboratorio de economía hecha en Bolivia, con Tilcayito.">
+<link rel="icon" href="../img/tilcayito.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+<script src="../temas.js"></script>
+<script src="../sonido.js" defer></script>
+</head>
+<body>
+<header>
+<div class="barra-titulo"><img class="pixel" src="../img/tilcayito.svg" alt=""><span>Economichi · Enciclopedia de economía de Bolivia</span></div>
+<nav class="menu" aria-label="Secciones">
+<a href="../index.html">Inicio</a>
+<a href="../enciclopedia/index.html">Enciclopedia</a>
+<a href="../laboratorio/index.html">Laboratorio</a>
+<a href="../observatorio/index.html">Observatorio</a>
+<a href="../archivero/index.html">Archivero</a>
+<a href="../juegos/index.html">Juegos</a>
+<a href="../comunidad/index.html">Comunidad</a>
+<div class="temas" role="group" aria-label="Tema de color">
+<button type="button" data-poner-tema="claro" aria-pressed="true">claro</button>
+<button type="button" data-poner-tema="consola" aria-pressed="false">consola</button>
+<button type="button" data-poner-tema="azul" aria-pressed="false">azul</button>
+</div>
+</nav>
+</header>
+<main class="pagina">
+<p><a href="index.html">◀ Laboratorio</a></p>
+<h1>Oferta y demanda</h1>
+<p>Supón el mercado de la quinua en La Paz. Mueve los controles y mira qué pasa con el precio y la cantidad de equilibrio.</p>
+<div class="experimento">
+<div class="lcd"><svg id="graf" viewBox="0 0 320 240" role="img" aria-label="Gráfico de oferta y demanda"></svg></div>
+<div class="controles">
+<label for="dem">Demanda (ingreso de las familias)</label>
+<input id="dem" type="range" min="-30" max="30" value="0">
+<label for="ofe">Oferta (cosecha)</label>
+<input id="ofe" type="range" min="-30" max="30" value="0">
+<button type="button" id="reiniciar">reiniciar</button>
+<div class="ficha resultado"><h2>EQUILIBRIO</h2><p class="dato" id="eq"></p><p id="nota"></p></div>
+</div>
+</div>
+<div class="globo tilca"><img class="pixel" src="../img/tilcayito.svg" alt="" width="56" height="56"><p id="tilca">Si sube la demanda y la cosecha no cambia, ¿qué crees que pasa con el precio?</p></div>
+<p><small>Modelo lineal de juguete: demanda P = 100 − Q + d, oferta P = 20 + Q − s. Unidades ilustrativas.</small></p>
+</main>
+<script>
+{
+const svg=document.getElementById('graf'),dem=document.getElementById('dem'),ofe=document.getElementById('ofe');
+const eq=document.getElementById('eq'),nota=document.getElementById('nota'),tilca=document.getElementById('tilca');
+const X=q=>30+q*2.6,Y=p=>220-p*1.8,base={q:40,p:60};
+function dibujar(){
+  const d=+dem.value,s=+ofe.value,q=(80+d+s)/2,p=100-q+d;
+  const linea=(f,c,w)=>`<line x1="${X(0)}" y1="${Y(f(0))}" x2="${X(110)}" y2="${Y(f(110))}" stroke="${c}" stroke-width="${w}"/>`;
+  svg.innerHTML=`<rect width="320" height="240" fill="#9bbc0f"/>
+  <line x1="30" y1="10" x2="30" y2="220" stroke="#0f380f" stroke-width="2"/><line x1="30" y1="220" x2="310" y2="220" stroke="#0f380f" stroke-width="2"/>
+  <text x="34" y="20" font-size="11" fill="#0f380f" font-family="VT323,monospace">precio</text><text x="270" y="234" font-size="11" fill="#0f380f" font-family="VT323,monospace">cantidad</text>
+  ${linea(q=>100-q,'#8bac0f',1)}${linea(q=>20+q,'#8bac0f',1)}
+  ${linea(q=>100-q+d,'#0f380f',3)}${linea(q=>20+q-s,'#306230',3)}
+  <text x="${X(8)}" y="${Y(100-8+d)-6}" font-size="12" fill="#0f380f" font-family="VT323,monospace">D</text>
+  <text x="${X(80)}" y="${Y(20+80-s)-6}" font-size="12" fill="#306230" font-family="VT323,monospace">O</text>
+  <line x1="${X(q)}" y1="${Y(p)}" x2="${X(q)}" y2="220" stroke="#0f380f" stroke-dasharray="3 3"/>
+  <line x1="30" y1="${Y(p)}" x2="${X(q)}" y2="${Y(p)}" stroke="#0f380f" stroke-dasharray="3 3"/>
+  <rect x="${X(q)-4}" y="${Y(p)-4}" width="8" height="8" fill="#0f380f"/>`;
+  eq.textContent=`P = ${p.toFixed(1)} · Q = ${q.toFixed(1)}`;
+  const dp=p-base.p,dq=q-base.q,f=v=>Math.abs(v)<.05?'no cambia':(v>0?'sube':'baja');
+  nota.textContent=`Frente al inicio: el precio ${f(dp)} y la cantidad ${f(dq)}.`;
+  tilca.textContent= d>0&&s===0?'¡Exacto! Más demanda con la misma cosecha: el precio sube.'
+    : s>0&&d===0?'Una buena cosecha mueve la oferta a la derecha: más quinua y más barata.'
+    : d!==0&&s!==0?'Si mueves las dos curvas, mira con cuidado: uno de los resultados puede quedar ambiguo.'
+    : 'Si sube la demanda y la cosecha no cambia, ¿qué crees que pasa con el precio?';
+}
+dem.addEventListener('input',()=>{dibujar();window.economichiSonido?.('tecla');});ofe.addEventListener('input',()=>{dibujar();window.economichiSonido?.('tecla');});
+document.getElementById('reiniciar').addEventListener('click',()=>{dem.value=0;ofe.value=0;dibujar();});
+dibujar();
+}
+</script>
+<footer>Economichi · comunidad de economía de Bolivia · hecho con cariño y con Tilcayito</footer>
+</body>
+</html>

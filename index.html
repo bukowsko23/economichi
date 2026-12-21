@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economichi · Enciclopedia de economía de Bolivia</title>
+<meta name="claude:search" content="Website de Economichi, una enciclopedia y laboratorio de economía con estética de computadora retro en blanco, negro y gris con acento amarillo. La portada estilo enciclopedia en CD-ROM muestra a Tilcayito pixelado y seis tarjetas con patitas para entrar a cada sección.">
+<meta name="description" content="Economichi: enciclopedia y laboratorio de economía hecha en Bolivia, con Tilcayito.">
+<link rel="icon" href="img/tilcayito.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script src="temas.js"></script>
+<script src="sonido.js" defer></script>
+</head>
+<body class="inicio">
+<header>
+<div class="barra-titulo"><img class="pixel" src="img/tilcayito.svg" alt=""><span>Economichi · Enciclopedia de economía de Bolivia</span></div>
+<nav class="menu" aria-label="Secciones">
+<a href="index.html">Inicio</a>
+<a href="enciclopedia/index.html">Enciclopedia</a>
+<a href="laboratorio/index.html">Laboratorio</a>
+<a href="observatorio/index.html">Observatorio</a>
+<a href="archivero/index.html">Archivero</a>
+<a href="juegos/index.html">Juegos</a>
+<a href="comunidad/index.html">Comunidad</a>
+<div class="temas" role="group" aria-label="Tema de color">
+<button type="button" data-poner-tema="claro" aria-pressed="true">claro</button>
+<button type="button" data-poner-tema="consola" aria-pressed="false">consola</button>
+<button type="button" data-poner-tema="azul" aria-pressed="false">azul</button>
+</div>
+</nav>
+</header>
+<main class="encarta">
+<ul class="columna izquierda" aria-label="Secciones">
+<li><a class="boton-enc" href="enciclopedia/index.html" data-nota="0"><span class="icono"><img class="pixel" src="img/patita-enciclopedia.svg" alt=""></span><span class="texto"><b>Enciclopedia</b><small>6 alas · diccionario · biografías</small></span></a></li>
+<li><a class="boton-enc" href="laboratorio/index.html" data-nota="1"><span class="icono"><img class="pixel" src="img/patita-laboratorio.svg" alt=""></span><span class="texto"><b>Laboratorio</b><small>experimentos y calculadoras</small></span></a></li>
+<li><a class="boton-enc" href="observatorio/index.html" data-nota="2"><span class="icono"><img class="pixel" src="img/patita-observatorio.svg" alt=""></span><span class="texto"><b>Observatorio</b><small>datos de Bolivia · revistas</small><span class="proximamente">próximamente</span></span></a></li>
+</ul>
+<div class="centro">
+<p class="antetitulo">MI PRIMERA</p>
+<h1>ECONOMICHI</h1>
+<p class="subtitulo">Enciclopedia de economía de Bolivia</p>
+<div class="escenario">
+<p class="globo" id="globo" aria-live="polite">¡Hola! Soy Tilcayito.</p>
+<button type="button" class="tilcayito" id="tilcayito" aria-label="Tilcayito: tócalo para que te diga algo">
+<img class="pixel" src="img/tilcayito.svg" alt="">
+
+</button>
+<div class="huellas" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+<form class="buscador" role="search" action="enciclopedia/index.html">
+<label for="q">Buscar en la enciclopedia</label>
+<input id="q" name="q" type="search" placeholder="buscar en la enciclopedia...">
+<button type="submit">buscar ▶</button>
+</form>
+<section class="franja" aria-label="Destacados">
+<div class="ficha"><h2>ARTÍCULO DEL DÍA</h2><p><a href="laboratorio/oferta-demanda.html">Oferta y demanda: el mercado de la quinua</a></p></div>
+<div class="ficha"><h2>DATO DEL MES</h2><p class="dato">Inflación a 12 meses</p><p><small>fuente: INE · Tilcayito lo explica pronto</small></p></div>
+<div class="ficha"><h2>PRÓXIMO EVENTO</h2><p>Curso de verano Matheconomía</p><p><small>fecha por confirmar</small></p></div>
+</section>
+</div>
+<ul class="columna derecha" aria-label="Más secciones">
+<li><a class="boton-enc" href="archivero/index.html" data-nota="3"><span class="icono"><img class="pixel" src="img/patita-archivero.svg" alt=""></span><span class="texto"><b>Archivero</b><small>apuntes · bases · biblioteca</small><span class="proximamente">próximamente</span></span></a></li>
+<li><a class="boton-enc" href="juegos/index.html" data-nota="4"><span class="icono"><img class="pixel" src="img/patita-juegos.svg" alt=""></span><span class="texto"><b>Juegos</b><small>Tilcayito Ministro · quizzes</small></span></a></li>
+<li><a class="boton-enc" href="comunidad/index.html" data-nota="5"><span class="icono"><img class="pixel" src="img/patita-comunidad.svg" alt=""></span><span class="texto"><b>Comunidad</b><small>Discord · blog · Matheconomía</small><span class="proximamente">próximamente</span></span></a></li>
+</ul>
+</main>
+<script>
+{
+const frases=["¡Hola! Soy Tilcayito.","Estoy calculando el PIB... ¡no me distraigas!","¿Sabías que la quinua también sigue la ley de la oferta y la demanda?","Toca una patita para entrar a una sección.","Mi pelaje tiene rosetas, como los gráficos de dispersión.","¿Jugamos un quiz? Está en Juegos."];
+let k=0;const g=document.getElementById('globo');
+function hablar(t){let i=0;g.textContent='';const id=setInterval(()=>{g.textContent=t.slice(0,++i);if(i%2)window.economichiSonido?.('tecla');if(i>=t.length)clearInterval(id);},28);}
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('tilcayito').addEventListener('click',e=>{k=(k+1)%frases.length;window.economichiSonido?.('miau');e.currentTarget.classList.remove('salta');void e.currentTarget.offsetWidth;e.currentTarget.classList.add('salta');quieto?g.textContent=frases[k]:hablar(frases[k]);});
+if(!quieto)setInterval(()=>{k=(k+1)%frases.length;g.textContent=frases[k];},9000);
+}
+</script>
+<footer>Economichi · comunidad de economía de Bolivia · hecho con cariño y con Tilcayito</footer>
+</body>
+</html>
